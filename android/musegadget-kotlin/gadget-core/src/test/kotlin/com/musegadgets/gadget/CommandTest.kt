@@ -425,4 +425,14 @@ class CommandTest {
             assertEquals(true, runner.run("a.b")!!["ok"])
         }
     }
+
+    @Test
+    fun `a registration over the limit is refused`() {
+        fun size(description: Int) = LinkRegistration(
+            LinkHarness.CONFIG, "gadget-000001", CommandRunner(listOf(command(description = "x".repeat(description)))),
+        ).encode("id").size
+        val room = ControlStream.MAX_OUTBOUND_BYTES - size(1) + 1
+        assertEquals(ControlStream.MAX_OUTBOUND_BYTES, size(room))
+        refuses { size(room + 1) }
+    }
 }

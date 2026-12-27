@@ -40,7 +40,10 @@ dependencies {
     implementation(libs.coroutines.core)
     // For X25519 only, which Android has from API 31. Its JCA provider is not used.
     implementation(libs.bcprov)
+    // Android has no WebSocket client of its own.
+    implementation(libs.okhttp)
     testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
 }
 
 // The vectors of the Linux client are read where they are, so there is no copy to fall behind.
@@ -49,9 +52,10 @@ sourceSets.test { resources.srcDir("../../../linux/tests/vectors") }
 tasks.test {
     testLogging { events("passed", "failed", "skipped", "standard_error") }
 
-    // The Python phone needs the cryptography package. Without it its tests are skipped, but fail in CI.
+    // The Python phone needs the cryptography package, and the Python VM websockets too. Without them their tests are
+    // skipped, but fail in CI.
     val linuxSource = rootDir.resolve("../../linux/src")
-    val tools = listOf("phone.py").map { rootDir.resolve("tools/$it") }
+    val tools = listOf("phone.py", "vm.py").map { rootDir.resolve("tools/$it") }
     inputs.files(fileTree(linuxSource) { include("**/*.py") }, tools)
         .withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("linuxSource", linuxSource.path)
