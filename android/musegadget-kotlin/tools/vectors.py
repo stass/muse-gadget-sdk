@@ -117,10 +117,17 @@ def pairing_vectors() -> dict:
     }
 
 
+def setup_vectors() -> dict:
+    import setup_vectors
+
+    return setup_vectors.conversations()
+
+
 VECTORS = {
     "json.json": json_vectors,
     "framing.json": framing_vectors,
     "pairing.json": pairing_vectors,
+    "setup.json": setup_vectors,
 }
 
 

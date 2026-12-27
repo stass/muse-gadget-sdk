@@ -37,6 +37,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.coroutines.core)
     testImplementation(libs.junit)
 }
 
@@ -45,4 +46,14 @@ sourceSets.test { resources.srcDir("../../../linux/tests/vectors") }
 
 tasks.test {
     testLogging { events("passed", "failed", "skipped", "standard_error") }
+
+    // The Python phone needs the cryptography package. Without it its tests are skipped, but fail in CI.
+    val linuxSource = rootDir.resolve("../../linux/src")
+    val tools = listOf("phone.py").map { rootDir.resolve("tools/$it") }
+    inputs.files(fileTree(linuxSource) { include("**/*.py") }, tools)
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("linuxSource", linuxSource.path)
+    systemProperty("tools", rootDir.resolve("tools").path)
+    systemProperty("python", providers.environmentVariable("MUSEGADGET_PYTHON").getOrElse("python3"))
+    systemProperty("ci", providers.environmentVariable("CI").getOrElse("false"))
 }
