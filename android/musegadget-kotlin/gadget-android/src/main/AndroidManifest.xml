@@ -16,6 +16,7 @@
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- For the pairing window. No permission to scan, and none for the location: the gadget only advertises. -->
     <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
@@ -25,4 +26,34 @@
     <!-- Those permissions would otherwise keep the app from devices without Bluetooth. -->
     <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+    <!--
+      For MuseGadgetService. An app that does not use it removes the service and the first two of these permissions with
+      tools:node="remove"; app stores ask about them. An app that needs another type gives the service that type, with
+      tools:replace="android:foregroundServiceType", and declares the type's permission. Not shortService, dataSync or
+      mediaProcessing: Android ends those after minutes or hours, and the app with them.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- From Android 14 on, a service of that type starts only with one of a list of permissions. This one needs nobody's
+         consent; the Bluetooth ones do, and the gadget also runs without them once it is paired. -->
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+
+    <application>
+        <service
+            android:name="com.musegadgets.gadget.MuseGadgetService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+        <!-- Off, and without RECEIVE_BOOT_COMPLETED: only the app knows whether it should start by itself. The system's own
+             broadcasts reach it although it is not exported, and no other app's do. -->
+        <receiver
+            android:name="com.musegadgets.gadget.MuseGadgetBootReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
 </manifest>

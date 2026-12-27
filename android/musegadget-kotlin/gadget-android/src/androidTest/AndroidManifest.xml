@@ -14,9 +14,32 @@
   See the License for the specific language governing permissions and
   limitations under the License.
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- As an app does it that wants to be started at boot. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <!-- The limits of the core are tested with bodies that do not fit a small device's usual heap. -->
-    <application android:largeHeap="true">
+    <!-- Without TLS for a VM and an API on the device itself. -->
+    <application
+        android:name="com.musegadgets.gadget.TestApp"
+        android:largeHeap="true"
+        android:usesCleartextTraffic="true">
+        <receiver
+            android:name="com.musegadgets.gadget.MuseGadgetBootReceiver"
+            android:enabled="true"
+            tools:replace="android:enabled" />
+        <activity
+            android:name="com.musegadgets.gadget.TestActivity"
+            android:exported="true" />
+        <receiver
+            android:name="com.musegadgets.gadget.TestStopper"
+            android:exported="true" />
+        <service
+            android:name="com.musegadgets.gadget.TestJob"
+            android:exported="true"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
         <provider
             android:name="com.musegadgets.gadget.OtherProcess"
             android:authorities="${applicationId}.other"

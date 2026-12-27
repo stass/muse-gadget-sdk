@@ -1,10 +1,8 @@
 # Muse gadget SDK for Android (Kotlin)
 
-Work in progress: a port of the [Linux client](../../linux) that will let an
-Android device be a Muse gadget. An app cannot use it yet: the class that puts
-the parts together is missing.
-Bluetooth ran on an emulator with Android 16 and a simulated phone, and on one real
-device with Android 8.1.
+Work in progress: a port of the [Linux client](../../linux) that lets an Android
+device be a Muse gadget. It has been used on one real device so far, with Android
+8.1, an iPhone and the real Muse.
 
 `gadget-core` holds the protocol and has no Android types, so its tests run on
 a plain JVM (JDK 17 to 23):
@@ -27,8 +25,10 @@ two also need `websockets`. They use `python3`, or the Python that
 `MUSEGADGET_PYTHON` names, and are skipped without the packages (in CI they fail).
 
 `gadget-android` is the library an app will depend on. It compiles the core in and
-adds what needs Android, so far the sealed store of the gadget's state and the
-calls to its Bluetooth; the rules of the pairing window are in the core.
+adds what needs Android: the sealed store of the gadget's state, the calls to its
+Bluetooth, the watch on its network, and a foreground service that keeps the
+process alive. `MuseGadget` is where to start; `Example.kt` in the device tests
+shows an app that uses it.
 
 It needs the Android SDK, with platform 36, at `ANDROID_HOME`:
 
@@ -55,6 +55,15 @@ whose image allows root, which those with Google Play do not:
 ```
 ./gradlew :gadget-android:assembleDebugAndroidTest
 tools/device_test.py emulator-5554 emulator-5556
+```
+
+`tools/service_test.py` checks what Android allows the foreground service: a
+start from an activity and from the background, after a kill, an update and a
+boot, and that the gadget is back each time with what it had saved. It reboots
+the emulators, whose images must allow root too:
+
+```
+tools/service_test.py emulator-5554 emulator-5556
 ```
 
 ## Dependency checksums
