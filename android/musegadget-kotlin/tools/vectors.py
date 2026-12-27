@@ -123,11 +123,70 @@ def setup_vectors() -> dict:
     return setup_vectors.conversations()
 
 
+def noise_vectors() -> dict:
+    from unittest import mock
+
+    from cryptography.hazmat.primitives.asymmetric.x25519 import X25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+    from musegadget.noise import noise_xx
+
+    rng = random.Random(4)
+
+    def key_pair(private: bytes):
+        key = X25519PrivateKey.from_private_bytes(private)
+        return noise_xx._X25519KeyPair(key, key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw))
+
+    agreements = []
+    for _ in range(16):
+        private, public = rng.randbytes(32), rng.randbytes(32)
+        shared = noise_xx._x25519_dh(X25519PrivateKey.from_private_bytes(private), public)
+        agreements.append({"private": private.hex(), "public": public.hex(), "shared": shared.hex()})
+
+    handshakes = []
+    for size in (0, 1, 300):
+        # In the order the two sides ask for them.
+        names = ("initiator_ephemeral", "responder_ephemeral", "responder_static", "initiator_static")
+        keys = {name: rng.randbytes(32) for name in names}
+        payload = rng.randbytes(size)
+        initiator, responder = noise_xx.NoiseXXInitiator(), noise_xx.NoiseXXResponder(payload)
+        initiator.initialize()
+        responder.initialize()
+        with mock.patch.object(noise_xx, "_generate_x25519_key_pair", side_effect=map(key_pair, keys.values())):
+            message1 = initiator.write_message1()
+            message2 = responder.read_message1_and_write_message2(message1)
+            assert initiator.read_message2(message2) == payload
+            message3 = initiator.write_message3()
+        responder.read_message3(message3)
+        assert initiator.handshake_hash() == responder.handshake_hash()
+        case = {name: key.hex() for name, key in keys.items()}
+        case.update(
+            payload=payload.hex(), message1=message1.hex(), message2=message2.hex(), message3=message3.hex(),
+            hash=initiator.handshake_hash().hex(),
+        )
+        for name, cipher in zip(("sent", "received"), initiator.split()):
+            texts = [rng.randbytes(n) for n in (0, 1, 16, 200)]
+            case[name] = [{"text": t.hex(), "sealed": cipher.encrypt_with_ad(b"", t).hex()} for t in texts]
+        handshakes.append(case)
+
+    ciphers = []
+    for nonce in (0, 255, 256, 2**32, noise_xx.MAX_SAFE_NONCE - 1):
+        key, ad, text = rng.randbytes(32), rng.randbytes(32), rng.randbytes(20)
+        cipher = noise_xx.CipherState()
+        cipher.initialize_key(key)
+        cipher._nonce = nonce
+        ciphers.append({
+            "key": key.hex(), "nonce": nonce, "ad": ad.hex(), "text": text.hex(),
+            "sealed": cipher.encrypt_with_ad(ad, text).hex(),
+        })
+    return {"agreements": agreements, "handshakes": handshakes, "ciphers": ciphers}
+
+
 VECTORS = {
     "json.json": json_vectors,
     "framing.json": framing_vectors,
     "pairing.json": pairing_vectors,
     "setup.json": setup_vectors,
+    "noise.json": noise_vectors,
 }
 
 

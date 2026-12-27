@@ -38,6 +38,8 @@ kotlin {
 
 dependencies {
     implementation(libs.coroutines.core)
+    // For X25519 only, which Android has from API 31. Its JCA provider is not used.
+    implementation(libs.bcprov)
     testImplementation(libs.junit)
 }
 
