@@ -453,7 +453,8 @@ internal class LinkSession(
             val payload = linkedMapOf("format" to "markdown", "guide" to guide)
             return sendControl(encode(CommandResult.ok(payload)))
         }
-        commands.run(command, params, timeoutMillis, ::mayAct, ::encode, ::sendControl)
+        val get: VmGet = { path, headers -> request(Service.DAEMON, "GET", path, headers) }
+        commands.run(command, params, timeoutMillis, ::mayAct, get, ::encode, ::sendControl)
     }
 
     private suspend fun readMuseName() = guarded("reading the Muse's name") {

@@ -52,6 +52,8 @@ class CommandTest {
         handler: CommandHandler = { CommandResult.ok() },
     ) = Command(name, description, required, optional, timeout, handler)
 
+    private val noVm: VmGet = { _, _ -> error("no VM") }
+
     private suspend fun CommandRunner.run(name: String, timeoutMillis: Long? = null, mayStart: () -> Boolean = { true }) =
         answer(name, emptyMap(), timeoutMillis, mayStart)
 
@@ -59,7 +61,7 @@ class CommandTest {
         name: String, params: Map<String, Any?>, timeoutMillis: Long? = null, mayStart: () -> Boolean = { true },
     ): Map<String, Any?>? {
         var answer: Map<String, Any?>? = null
-        run(name, take(name, params), timeoutMillis, mayStart, { it.message(1) }) { answer = it }
+        run(name, take(name, params), timeoutMillis, mayStart, noVm, { it.message(1) }) { answer = it }
         return answer
     }
 
@@ -125,7 +127,7 @@ class CommandTest {
         assertEquals("p must be a number", command(optional = mapOf("p" to Param.number(""))).problem(huge))
         val integer = command(optional = mapOf("p" to Param.integer("")))
         assertNull(integer.problem(huge))
-        refuses { integer.call(integer.take(huge)).double("p") }
+        refuses { integer.call(integer.take(huge), CallFiles(noVm)).double("p") }
     }
 
     @Test
@@ -133,7 +135,7 @@ class CommandTest {
         val int = Param.integer("")
         val command = command(required = mapOf("i" to int, "big" to int, "huge" to int), optional = mapOf("absent" to int))
         val params = mapOf("i" to 5L, "big" to (1L shl 40), "huge" to BigInteger.TEN.pow(30), "stray" to "x")
-        val call = command.call(command.take(params))
+        val call = command.call(command.take(params), CallFiles(noVm))
         assertEquals(listOf(5, 5L, 5.0), listOf(call.int("i"), call.long("i"), call.double("i")))
         assertEquals(1L shl 40, call.long("big"))
         assertEquals(1e30, call.double("huge"), 0.0)
@@ -386,7 +388,7 @@ class CommandTest {
         val sending = List(CommandRunner.SLOTS) { CompletableDeferred<Unit>() }
         val first = sending.map {
             async(start = CoroutineStart.UNDISPATCHED) {
-                runner.run("a.b", runner.take("a.b", emptyMap()), null, { true }, { result -> result }) { _ ->
+                runner.run("a.b", runner.take("a.b", emptyMap()), null, { true }, noVm, { result -> result }) { _ ->
                     it.complete(Unit)
                     gate.await()
                 }

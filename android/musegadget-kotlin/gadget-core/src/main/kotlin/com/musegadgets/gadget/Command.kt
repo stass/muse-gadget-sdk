@@ -86,6 +86,8 @@ public class CommandCall internal constructor(
      * `null`.
      */
     public val unknown: Set<String>,
+    /** Fetches files from Muse's storage, until the handler returns. */
+    public val files: CallFiles,
 ) {
     public fun string(param: String): String = need(param, stringOrNull(param))
 
@@ -131,6 +133,28 @@ public class CommandCall internal constructor(
     }
 
     private fun <T : Any> need(param: String, value: T?): T = value ?: throw ParamException("$param is required")
+
+    public companion object {
+        /**
+         * Only for an app's own tests: a call to run a handler with, on a device or on a computer, without a gadget.
+         *
+         * [params] are those that the command declares. Nothing checks them here against a declaration, but the getters give
+         * them as they would give Muse's: null is absent, and a whole number is a `Long`. [files] is Muse's storage, each
+         * file by its path. Muse does not let the gadget read those in [refusedFiles], and knows no others.
+         *
+         * @throws IllegalArgumentException if [params] cannot be sent as JSON, or a path is one that no fetch asks Muse for.
+         */
+        public fun forTest(
+            params: Map<String, Any?> = emptyMap(),
+            files: Map<String, ByteArray> = emptyMap(),
+            refusedFiles: Set<String> = emptySet(),
+            unknown: Set<String> = emptySet(),
+            name: String = "test.command",
+        ): CommandCall {
+            val sent = Json.parseObject(Json.write(params))
+            return CommandCall(name, sent.filterValues { it != null }, unknown, CallFiles(testStorage(files, refusedFiles)))
+        }
+    }
 }
 
 /** Its message is for Muse. It names a parameter, and never has its value in it. */
@@ -229,7 +253,7 @@ internal class Command(
         return "$name must be ${param.type.withArticle}"
     }
 
-    fun call(params: GivenParams): CommandCall = CommandCall(name, params.declared, params.unknown)
+    fun call(params: GivenParams, files: CallFiles): CommandCall = CommandCall(name, params.declared, params.unknown, files)
 
     private companion object {
         const val MAX_TIMEOUT_MILLIS = 600_000L

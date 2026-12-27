@@ -74,7 +74,7 @@ internal class CommandRunner(
     /**
      * Runs one command and gives its result, through [encode], which may refuse one by throwing, to [send]. Sends nothing
      * if [mayStart] said no: it is asked on the handler's thread right before the handler starts. Cancelling this while it
-     * waits for a slot gives up the command.
+     * waits for a slot gives up the command. The handler's [CommandCall.files] read through [get].
      *
      * The time limit counts from this call. A command that finds too many waiting is answered `busy`. A handler's result
      * keeps the slot until [send] returns, so there are never more than [SLOTS] of them in memory.
@@ -84,6 +84,7 @@ internal class CommandRunner(
         params: GivenParams,
         timeoutMillis: Long?,
         mayStart: () -> Boolean,
+        get: VmGet,
         encode: (CommandResult) -> T,
         send: suspend (T) -> Unit,
     ) {
@@ -123,13 +124,15 @@ internal class CommandRunner(
             val leftMillis = limitMillis - passedMillis()
             if (leftMillis <= 0) return@launch finish(CommandResult.error(TIMEOUT), "not run: timed out")
             val handler = coroutineContext.job
+            val files = CallFiles(get, log)
             val timer = launch {
                 delay(leftMillis)
                 finish(CommandResult.error(TIMEOUT), "timed out")
+                files.close()
                 handler.cancel()
             }
             try {
-                val result = command.handler(command.call(params))
+                val result = command.handler(command.call(params, files))
                 finish(result, if (result.error == null) "ok" else "failed")
             } catch (error: Throwable) { // Errors too: what Muse sends must not be able to end the app.
                 val told = when (error) {
@@ -140,6 +143,7 @@ internal class CommandRunner(
                 finish(told, "failed (${error.javaClass.simpleName})")
             }
             timer.cancel()
+            files.close()
             sent.join()
         }.invokeOnCompletion { slots.release() }
         try {
