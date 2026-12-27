@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<resources>
+    <string name="app_name">Acme Lamp</string>
+
+    <!-- Shown before pairing. Say here what your own gadget does. -->
+    <string name="data_notice">This lamp runs two commands for the Muse that you pair it with. One sets its light. The other shows a picture from your Muse\'s storage on this screen, where everyone near it can see it.\n\nThe lamp sends Muse its name, model and version, a number made up for this lamp, the model and Android version of this device, and the result of each command. It keeps no picture. The access to your Muse is saved on this device until you unpair the lamp.\n\nIt does not use a microphone, a camera or your location. It sends nothing to its maker.</string>
+
+    <string name="color_white">white</string>
+    <string name="color_red">red</string>
+    <string name="color_orange">orange</string>
+    <string name="color_yellow">yellow</string>
+    <string name="color_green">green</string>
+    <string name="color_blue">blue</string>
+    <string name="color_purple">purple</string>
+    <string name="lamp_on">The lamp is on: %1$s, %2$d %%.</string>
+    <string name="lamp_off">The lamp is off.</string>
+    <string name="lamp_picture">The lamp shows a picture.</string>
+
+    <string name="loading_title">Starting</string>
+    <string name="loading_text">The lamp reads what it has saved.</string>
+    <string name="stopped_title">Stopped</string>
+    <string name="stopped_text">The lamp is paired, but does not connect to your Muse.</string>
+    <string name="storage_title">Waiting for the storage</string>
+    <string name="storage_text">What the lamp has saved cannot be read just now. The lamp keeps trying. If this device has just started, unlock it.</string>
+    <string name="unreadable_title">Saved data is damaged</string>
+    <string name="unreadable_text">The lamp cannot connect or be paired. Only a reset helps. It erases the pairing, the SDK token and the lamp\'s Bluetooth name.</string>
+    <string name="not_paired_title">Not paired</string>
+    <string name="no_pairing_text">No Muse can use this lamp. Pair it with the Muse app on your phone.</string>
+    <string name="unpaired_text">The lamp has forgotten its Muse. Remove it in the Muse app too, where it is still listed.</string>
+    <string name="removed_text">The lamp was removed in the Muse app. Pair it again if you want to use it.</string>
+    <string name="revoked_text">Muse no longer accepts this lamp. Pair it again.</string>
+    <string name="network_title">No internet</string>
+    <string name="network_text">The lamp is paired, but this device is not online. It connects by itself when the network is back.</string>
+    <string name="connection_title">Connecting</string>
+    <string name="connection_text">The lamp is paired and connects to your Muse. If that fails, it tries again by itself.</string>
+    <string name="muse_title">Waiting for your Muse</string>
+    <string name="muse_text">Your Muse does not answer. It may be asleep. The lamp asks it to wake up and tries again by itself.</string>
+    <string name="token_wait_title">Waiting for new access</string>
+    <string name="token_wait_text">The lamp\'s access to Muse has to be renewed. It does that by itself. It can take a few minutes.</string>
+    <string name="connected_title">Connected</string>
+    <string name="connected_text">This lamp belongs to the Muse named %1$s. If that is not yours, unpair the lamp.</string>
+    <string name="connected_unnamed_text">Your Muse can use this lamp.</string>
+
+    <string name="service_in_background">Android did not let the lamp go on without its screen. It goes on now that you have opened it.</string>
+    <string name="service_refused">Android does not let the lamp go on without its screen. It is connected only while you see it.</string>
+
+    <string name="pair">Pair with Muse</string>
+    <string name="unpair">Unpair</string>
+    <string name="token">SDK token</string>
+    <string name="events">What happened</string>
+    <string name="reset">Reset</string>
+    <string name="agree">I understand, go on</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+    <string name="done">Done</string>
+    <string name="try_again">Try again</string>
+    <string name="stop_pairing">Stop pairing</string>
+    <string name="settings">Open the settings</string>
+    <string name="bluetooth_settings">Open the Bluetooth settings</string>
+
+    <string name="notice_title">Before you pair</string>
+    <string name="problem_title">The lamp cannot be paired yet</string>
+    <string name="ready_title">Ready to pair</string>
+    <string name="ready_text">Nothing is in the way. Your phone can find the lamp for 10 minutes after you start.</string>
+    <string name="start_pairing">Start pairing</string>
+    <string name="problem_permission">The lamp needs the permission for nearby devices, so that your phone can find it over Bluetooth. If Android does not ask for it, allow it in the settings, under Permissions.</string>
+    <string name="problem_unsupported">This device has no Bluetooth Low Energy, so no phone can find it.</string>
+    <string name="problem_bluetooth_off">Bluetooth is off. Turn it on, then try again.</string>
+    <string name="problem_cannot_advertise">The Bluetooth of this device cannot make itself known to a phone. Another device is needed.</string>
+
+    <string name="starting_title">Bluetooth starts</string>
+    <string name="starting_text">This takes a few seconds.</string>
+    <string name="busy_title">Bluetooth is busy</string>
+    <string name="busy_text">The lamp tries again every second. If this does not end, turn Bluetooth off and on. (Android\'s error: %1$d)</string>
+    <string name="advertising_title">Ready for your phone</string>
+    <string name="advertising_text">In the Muse app, open Settings, then Devices, and choose the name above.</string>
+    <string name="no_token_text">This lamp has no SDK token, so the app may refuse it.</string>
+    <string name="failure_not_confirmed">The pairing was not confirmed in the Muse app. Try again.</string>
+    <string name="failure_phone_left">The phone left before the lamp was paired. Keep it near, and try again.</string>
+    <string name="failure_timed_out">The phone took too long. Try again.</string>
+    <string name="failure_not_understood">The phone and the lamp did not understand each other. Update the Muse app, and try again.</string>
+    <string name="failure_no_network">This device is not online. Connect it to the internet, and try again.</string>
+    <string name="failure_unreachable">The lamp did not reach Muse. Check this device\'s network and its clock, and try again.</string>
+    <string name="failure_refused">Muse refused the lamp. Try again.</string>
+    <string name="failure_no_muse">Muse knows no Muse of yours that the lamp could connect to.</string>
+    <string name="failure_not_saved">The lamp could not save the pairing. Free some storage on this device, and try again.</string>
+    <string name="closes_in">Closes in %1$d:%2$02d</string>
+    <string name="phone_title">A phone is connected</string>
+    <string name="phone_text">If it is not yours, stop the pairing.</string>
+    <string name="confirmed_title">Go on in the Muse app</string>
+    <string name="confirmed_text">The phone and the lamp have agreed on their keys. If the app asks for a Wi-Fi network, choose “Use current connection”.</string>
+    <string name="saving_title">Almost done</string>
+    <string name="saving_text">The lamp tries its access to Muse and saves it.</string>
+    <string name="paired_title">Paired</string>
+    <string name="paired_text">The lamp now connects to your Muse. This page closes by itself.</string>
+    <string name="paired_ask_text">The lamp now connects to your Muse. This page closes by itself. If you choose Done, Android asks whether the lamp may show a notification while it runs. It works without one too.</string>
+    <string name="closed_title">The lamp was not paired</string>
+    <string name="closed_timed_out">No phone paired the lamp in time.</string>
+    <string name="closed_cancelled">The pairing was stopped.</string>
+    <string name="closed_already_paired">The lamp has an owner. Unpair it first.</string>
+    <string name="closed_already_open">The lamp is already being paired.</string>
+    <string name="closed_failed">Android\'s Bluetooth did not work as it should. Try again. If that does not help, turn Bluetooth off and on.</string>
+
+    <string name="token_text">For the person who built this lamp: enter your own SDK token from gadgets.muse.ai. It counts from the next pairing on.</string>
+    <string name="token_hint">Starts with mgst_</string>
+    <string name="token_save">Save</string>
+    <string name="token_none">No SDK token is saved.</string>
+    <string name="token_saved">Saved: %1$s</string>
+    <string name="token_wrong">This is not an SDK token. Check that nothing is missing.</string>
+    <string name="token_done">The token is saved. Pair the lamp now, or pair it again.</string>
+    <string name="token_failed">The token could not be saved. Try again.</string>
+
+    <string name="unpair_title">Unpair the lamp?</string>
+    <string name="unpair_text">The lamp forgets its Muse, and its Muse can no longer use it. The SDK token stays. Remove the lamp in the Muse app too.</string>
+    <string name="unpair_now">Unpair the lamp</string>
+    <string name="reset_title">Erase everything?</string>
+    <string name="reset_text">The lamp forgets its Muse, the SDK token and its Bluetooth name. This cannot be undone. Remove the lamp in the Muse app too.</string>
+    <string name="reset_now">Erase everything</string>
+    <string name="forgetting_text">One moment…</string>
+    <string name="forgetting_failed_text">That did not work. What the lamp has saved is still there. Try again.</string>
+
+    <string name="events_title">What happened</string>
+</resources>

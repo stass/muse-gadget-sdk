@@ -57,7 +57,7 @@ jobs:
       - run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon :gadget-core:test
 
   android:
-    name: Android library, lint and device-test APK
+    name: Android library, sample, lint and device-test APKs
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -70,6 +70,8 @@ jobs:
       - run: >-
           JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon
           :gadget-android:assembleRelease :gadget-android:lint :gadget-android:assembleDebugAndroidTest
+          :sample:assembleDebug :sample:assembleRelease :sample:lint :sample:assembleDebugAndroidTest
+          :sample:checkEntryPoints
       # The device tests themselves do not run here. They need emulators of API 27 and 36, and two at once for
       # tools/device_test.py. Until there is a job for that, run them by hand before a change of gadget-android or of the
-      # core's cryptography lands, as the README says.
+      # core's cryptography lands, as AGENTS.md says.

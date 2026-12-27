@@ -27,4 +27,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "musegadget-kotlin"
-include("gadget-core", "gadget-android")
+include("gadget-core", "gadget-android", "sample")
