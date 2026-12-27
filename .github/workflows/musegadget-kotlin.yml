@@ -55,3 +55,21 @@ jobs:
       - name: The vectors are what the Python code gives
         run: PYTHONPATH=../../linux/src python3 tools/vectors.py
       - run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon :gadget-core:test
+
+  android:
+    name: Android library, lint and device-test APK
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: android/musegadget-kotlin
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      # The Android SDK is the runner image's, at ANDROID_HOME.
+      - run: >-
+          JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon
+          :gadget-android:assembleRelease :gadget-android:lint :gadget-android:assembleDebugAndroidTest
+      # The device tests themselves do not run here. They need emulators of API 27 and 36, and two at once for
+      # tools/device_test.py. Until there is a job for that, run them by hand before a change of gadget-android or of the
+      # core's cryptography lands, as the README says.
