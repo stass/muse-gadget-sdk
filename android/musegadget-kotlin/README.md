@@ -3,6 +3,8 @@
 Work in progress: a port of the [Linux client](../../linux) that will let an
 Android device be a Muse gadget. An app cannot use it yet: the class that puts
 the parts together is missing.
+Bluetooth ran on an emulator with Android 16 and a simulated phone, and on one real
+device with Android 8.1.
 
 `gadget-core` holds the protocol and has no Android types, so its tests run on
 a plain JVM (JDK 17 to 23):
@@ -25,7 +27,8 @@ two also need `websockets`. They use `python3`, or the Python that
 `MUSEGADGET_PYTHON` names, and are skipped without the packages (in CI they fail).
 
 `gadget-android` is the library an app will depend on. It compiles the core in and
-adds what needs Android, so far the sealed store of the gadget's state.
+adds what needs Android, so far the sealed store of the gadget's state and the
+calls to its Bluetooth; the rules of the pairing window are in the core.
 
 It needs the Android SDK, with platform 36, at `ANDROID_HOME`:
 
@@ -35,7 +38,7 @@ It needs the Android SDK, with platform 36, at `ANDROID_HOME`:
 
 Its tests run on a device or an emulator with Android 8.1 (API 27) or later. They
 also run the core's tests of pairing, Noise and framing on the device's own
-cryptography. CI only
+cryptography. They open a real pairing window too, without a phone. CI only
 builds them, so run them by hand before a change of `gadget-android` or of the
 core's cryptography. `ANDROID_SERIAL` names the devices, separated by commas;
 without it, every device that `adb` sees is used.
