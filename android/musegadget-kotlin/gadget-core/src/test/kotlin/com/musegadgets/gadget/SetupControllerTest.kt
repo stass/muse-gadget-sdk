@@ -20,6 +20,7 @@ import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
@@ -624,6 +625,17 @@ class SetupControllerTest {
         val text = harness.logged.joinToString("\n") + harness.saved.single()
         for (secret in listOf("device-access", "device-refresh", "sdk-secret", "wifi-secret", "HomeNet", "someone")) {
             assertFalse(secret, secret in text)
+        }
+    }
+
+    @Test
+    fun `a blank token is a failed save, as only a missing one is refused by the Linux client`() {
+        for (field in listOf("access_token", "refresh_token")) {
+            val store = FakeStore()
+            val keeper = StateKeeper(store).also { runBlocking { it.load() } }
+            val harness = SetupHarness(save = { keeper.savePairing(it, null, "gadget-abcdef", null, 5) }).pair()
+            assertEquals(setUp.take(2) + status("error_storage"), harness.say(provision(field to " "), sealed = true))
+            assertEquals(GadgetRecord(keeper.record!!.identity), GadgetRecord.decode(store.saved!!))
         }
     }
 }
