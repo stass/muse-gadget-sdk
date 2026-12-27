@@ -14,6 +14,7 @@
 
 package com.musegadgets.gadget
 
+import java.nio.ByteBuffer
 import java.security.MessageDigest
 
 internal object SdkToken {
@@ -39,3 +40,7 @@ internal object SdkToken {
 
 internal fun lowerHex(bytes: ByteArray): String =
     bytes.joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
+
+/** Refuses bytes that are not UTF-8, where `String(bytes)` would replace them. */
+internal fun decodeUtf8(bytes: ByteArray): String =
+    Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes)).toString()

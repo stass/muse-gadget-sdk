@@ -43,19 +43,25 @@ dependencies {
     // Android has no WebSocket client of its own.
     implementation(libs.okhttp)
     testImplementation(libs.junit)
+    // Makes certificates for the TLS tests.
+    testImplementation(libs.okhttp.tls)
     testImplementation(libs.coroutines.test)
 }
 
 // The vectors of the Linux client are read where they are, so there is no copy to fall behind.
 sourceSets.test { resources.srcDir("../../../linux/tests/vectors") }
 
+val vmSelectVectors = rootDir.resolve("../../protocols/test-vectors/vm-select-v1.json")
+
 tasks.test {
+    inputs.file(vmSelectVectors).withPathSensitivity(PathSensitivity.RELATIVE)
+    systemProperty("vmSelectVectors", vmSelectVectors.path)
     testLogging { events("passed", "failed", "skipped", "standard_error") }
 
     // The Python phone needs the cryptography package, and the Python VM websockets too. Without them their tests are
     // skipped, but fail in CI.
     val linuxSource = rootDir.resolve("../../linux/src")
-    val tools = listOf("phone.py", "vm.py").map { rootDir.resolve("tools/$it") }
+    val tools = listOf("phone.py", "vm.py", "api.py").map { rootDir.resolve("tools/$it") }
     inputs.files(fileTree(linuxSource) { include("**/*.py") }, tools)
         .withPathSensitivity(PathSensitivity.RELATIVE)
     systemProperty("linuxSource", linuxSource.path)
