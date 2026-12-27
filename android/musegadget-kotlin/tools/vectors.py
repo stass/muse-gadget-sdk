@@ -181,12 +181,165 @@ def noise_vectors() -> dict:
     return {"agreements": agreements, "handshakes": handshakes, "ciphers": ciphers}
 
 
+def link_vectors() -> dict:
+    import hashlib
+    from unittest import mock
+
+    from musegadget import link_client
+    from musegadget.noise import envelope, framing, noise_xx, transport
+
+    rng = random.Random(5)
+    keys = {"gadget_key": rng.randbytes(32), "vm_key": rng.randbytes(32)}
+
+    def cipher(key: bytes):
+        state = noise_xx.CipherState()
+        state.initialize_key(key)
+        return state
+
+    def pattern(size: int) -> bytes:
+        return bytes((i * 7 + (i >> 8)) & 0xFF for i in range(size))
+
+    def shown(data: bytes) -> dict:
+        """Bytes in full, or for long ones their size and hash."""
+        if len(data) <= 2048:
+            return {"hex": data.hex()}
+        return {"size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+    def header_list(headers) -> list:
+        return [[h.key, h.value] for h in headers]
+
+    register = link_client.DeviceDescription(
+        node_id="gadget-abcdef", display_name="Caf\u00e9 lamp", version="1.2.3", model_id="lamp-1", model_name="Lamp",
+        commands={"lamp.set": {"description": "Set the lamp", "params": {"level": {"type": "number", "required": True}}}},
+        guide="Say how bright.",
+    ).register_message("00000000-0000-4000-8000-000000000001")
+    result = {"method": "link.result", "id": "inv-1", "ok": True, "payload": {"level": 0.5, "note": "\u2028\U0001f600"}}
+    invoke = {"type": "req", "id": "inv-1", "method": "link.invoke", "command": "lamp.set",
+              "params": {"level": 0.5}, "timeout_ms": 30000}
+    reply = {"type": "res", "id": register["id"], "ok": True}
+
+    gadget = transport.NoiseTransport(cipher(keys["gadget_key"]), cipher(keys["vm_key"]))
+    chunk_ids = [1, -1, 0, 2**63 - 1, -(2**63), 300, 7, *range(8, 40)]
+    sent = []
+
+    def send(**step) -> None:
+        chunk_id, body = chunk_ids[len(sent)], step.pop("body", b"")
+        service, op = step["service"], step["op"]
+        with mock.patch.object(framing, "_random_int64", return_value=chunk_id):
+            if op == "body_chunk":
+                frames = gadget.encrypt_body_chunk(step["stream"], body, service=service, end_body=step["end"])
+            elif op == "reset":
+                frames = gadget.encrypt_reset(
+                    step["stream"], service=service, reason=step["reason"], code=envelope.ResetCode(step["code"]))
+            else:
+                headers = [envelope.Header(*h) for h in step["headers"]]
+                if step["end"]:
+                    made = gadget.encrypt_http_request(step["verb"], step["path"], body, service=service, headers=headers)
+                else:
+                    made = gadget.start_stream_request(step["verb"], step["path"], service=service, headers=headers)
+                assert made.stream_id == step["stream"]
+                frames = made.frames
+        step["body"] = shown(body)
+        if op == "reset":
+            step["code_name"] = envelope.ResetCode(step["code"]).name.replace("CODE_", "")
+        sent.append({**step, "chunk_id": chunk_id, "messages": [shown(f) for f in frames]})
+
+    send(op="request", service="gadget", stream=1, verb="POST", path=link_client.CONTROL_PATH, headers=[], end=False)
+    send(op="body_chunk", service="gadget", stream=1, body=link_client.encode_message(register), end=False)
+    send(op="body_chunk", service="gadget", stream=1, body=link_client.encode_message(result), end=False)
+    send(op="request", service="daemon", stream=2, verb="GET", path="/fs/raw/gadget-data/caf%C3%A9.bin",
+         headers=[["Range", "bytes=524288-1048575"], ["X-Empty", ""]], end=True)
+    send(op="request", service="daemon", stream=3, verb="POST", path="/chat/stream",
+         headers=[["Content-Type", "application/json"]], body=pattern(2 * framing.MAX_CHUNK_PAYLOAD + 1), end=True)
+    send(op="reset", service="daemon", stream=3, code=1, reason="consumer closed \u20ac")
+    send(op="body_chunk", service="gadget", stream=1, end=True)
+    for stream, service in enumerate(("daemon", "sentinel", "vault", "authd", "gadget"), start=4):
+        send(op="request", service=service, stream=stream, verb="GET", path="/", headers=[], end=True)
+    for code in envelope.ResetCode:
+        send(op="reset", service="daemon", stream=4, code=int(code), reason="")
+
+    Frame, Response = envelope.ServiceFrame, envelope.ApplicationResponse
+    Chunk, Reset = envelope.BodyChunk, envelope.Reset
+    range_headers = [envelope.Header("Content-Range", "bytes 524288-655266/655267"), envelope.Header("X-Empty", "")]
+    answers = [
+        Frame.response(1, Response(status=200)),
+        Frame.body_chunk(1, Chunk(link_client.encode_message(reply) + link_client.encode_message(invoke))),
+        Frame.response(2, Response(206, range_headers, pattern(2 * framing.MAX_CHUNK_PAYLOAD + 1), True)),
+        Frame.reset(3, Reset(envelope.ResetCode.SERVICE_UNAVAILABLE, "asleep \u20ac")),
+        Frame.response(-5, Response(status=-1)),
+        Frame.reset(4, Reset()),
+        Frame(stream_id=9),
+        Frame.body_chunk(1, Chunk(end_body=True)),
+    ]
+
+    def described(frame):
+        if frame is None or frame.kind is None:
+            return None
+        value, out = frame.value, {"kind": frame.kind, "stream": frame.stream_id}
+        if frame.kind == "response":
+            out.update(status=value.status, headers=header_list(value.headers), body=shown(value.body), end=value.end_body)
+        elif frame.kind == "body_chunk":
+            out.update(body=shown(value.data), end=value.end_body)
+        else:
+            out.update(code=int(value.code), code_name=value.code.name.replace("CODE_", ""), reason=value.reason)
+        return out
+
+    vm = cipher(keys["vm_key"])
+    received = []
+    for chunk_id, answer in enumerate(answers, start=-3):
+        plain = transport.encode_response_envelope(answer)
+        messages = [vm.encrypt_with_ad(b"", f) for f in framing.encode_noise_frames(plain, chunk_id)]
+        for i, message in enumerate(messages):
+            got = gadget.decrypt_frame(message)
+            assert (got is None) == (i < len(messages) - 1 or answer.kind is None)
+        received.append({"chunk_id": chunk_id, "frame": described(got), "messages": [shown(m) for m in messages]})
+
+    # Small envelopes, most of them damaged, and what the reference makes of each.
+    small = [
+        Frame.response(1, Response(206, range_headers, b"body", True)), Frame.body_chunk(2**40, Chunk(b"data", True)),
+        Frame.reset(3, Reset(envelope.ResetCode.TIMEOUT, "slow \u20ac")), Frame.response(-5, Response(status=-1)),
+    ]
+    wholes = [transport.encode_response_envelope(f) for f in small]
+    inner = [envelope.encode_service_frame(f) for f in small]
+    wholes += [envelope.encode_service_response(envelope.ServiceResponse(a + b)) for a in inner for b in inner]
+    wholes += [b"", b"\x0a\x00", wholes[0] + wholes[1], wholes[0] + b"\x0a\x00", b"\x0a\x04\x12\x00\x08\x01"]
+    for tail in ("8001", "08" + "80" * 9 + "01", "08" + "80" * 9 + "02", "08" + "ff" * 11, "0800", "00", "0b", "0f",
+                 "09" + "00" * 8, "09" + "00" * 7, "0d" + "00" * 4, "0d" + "00" * 3, "c0a30901", "f8ffffff0f01",
+                 "808080801001", "12" + "ff" * 9 + "01", "1a0408ffffffff0f", "1a0208ff", "2a020807", "2a03120180",
+                 "2a0412" + "02c080", "2a051203eda080", "3a00", "3801",
+                 "12f5" + "ff" * 8 + "01"):
+        wholes.append(envelope.encode_service_response(envelope.ServiceResponse(inner[0] + bytes.fromhex(tail))))
+        wholes.append(wholes[0] + bytes.fromhex(tail))
+    while len(wholes) < 400:
+        data = bytearray(rng.choice(wholes[:4]))
+        for _ in range(rng.randrange(1, 3)):
+            data[rng.randrange(len(data))] = rng.choice([rng.randrange(256), 0x00, 0x7F, 0x80, 0xFF])
+        wholes.append(bytes(data[:rng.randrange(1, len(data))] if rng.randrange(4) == 0 else data))
+    envelopes = []
+    for data in wholes:
+        reader = transport.NoiseTransport(mock.Mock(), mock.Mock(decrypt_with_ad=lambda ad, text: text))
+        try:
+            outcome = {"frame": described(reader.decrypt_frame(framing.encode_noise_frames(data, 1)[0]))}
+        except (ValueError, noise_xx.NoiseProtocolError):
+            outcome = {"refused": True}
+        envelopes.append({"data": data.hex(), **outcome})
+
+    return {
+        **{name: key.hex() for name, key in keys.items()},
+        "control": [
+            {"json": json.dumps(m), "framed": link_client.encode_message(m).hex()} for m in (register, result, reply, invoke)
+        ],
+        "sent": sent, "received": received, "envelopes": envelopes,
+    }
+
+
 VECTORS = {
     "json.json": json_vectors,
     "framing.json": framing_vectors,
     "pairing.json": pairing_vectors,
     "setup.json": setup_vectors,
     "noise.json": noise_vectors,
+    "link.json": link_vectors,
 }
 
 

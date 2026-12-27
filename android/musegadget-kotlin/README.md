@@ -3,7 +3,7 @@
 Work in progress: a port of the [Linux client](../../linux) that will let an
 Android device be a Muse gadget. It cannot pair or connect yet.
 So far it has the whole conversation in which a phone sets up the gadget,
-without the Bluetooth under it, and the handshake of the link to Muse.
+without the Bluetooth under it, and the bytes of the link to Muse.
 
 `gadget-core` holds the protocol and has no Android types, so its tests run on
 a plain JVM (JDK 17 to 23):

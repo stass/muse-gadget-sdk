@@ -1,0 +1,3244 @@
+{
+ "gadget_key": "457c769f39d8644199c0e5bdbcfbc85b37ce91cbde1fc1b0ea6b44f130436dd7",
+ "vm_key": "29fe69bd9e8ceba6a07d1dec25b1b087efe26c07ff0d21d7db0b33777738a5c6",
+ "control": [
+  {
+   "json": "{\"type\": \"req\", \"id\": \"00000000-0000-4000-8000-000000000001\", \"method\": \"link.register\", \"params\": {\"node_id\": \"gadget-abcdef\", \"display_name\": \"Caf\\u00e9 lamp\", \"platform\": \"linux\", \"version\": \"1.2.3\", \"device_family\": \"gadget\", \"model_id\": \"lamp-1\", \"metadata\": {\"model_name\": \"Lamp\"}, \"is_wakeup_supported\": false, \"commands_v2\": {\"lamp.set\": {\"description\": \"Set the lamp\", \"params\": {\"level\": {\"type\": \"number\", \"required\": true}}}, \"device.guide\": {\"description\": \"This device's usage guide (Markdown): what it is, its controls and limits.\", \"required\": {}, \"optional\": {}}}}}",
+   "framed": "1e0200007b2274797065223a22726571222c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c226d6574686f64223a226c696e6b2e7265676973746572222c22706172616d73223a7b226e6f64655f6964223a226761646765742d616263646566222c22646973706c61795f6e616d65223a224361665c7530306539206c616d70222c22706c6174666f726d223a226c696e7578222c2276657273696f6e223a22312e322e33222c226465766963655f66616d696c79223a22676164676574222c226d6f64656c5f6964223a226c616d702d31222c226d65746164617461223a7b226d6f64656c5f6e616d65223a224c616d70227d2c2269735f77616b6575705f737570706f72746564223a66616c73652c22636f6d6d616e64735f7632223a7b226c616d702e736574223a7b226465736372697074696f6e223a2253657420746865206c616d70222c22706172616d73223a7b226c6576656c223a7b2274797065223a226e756d626572222c227265717569726564223a747275657d7d7d2c226465766963652e6775696465223a7b226465736372697074696f6e223a225468697320646576696365277320757361676520677569646520284d61726b646f776e293a20776861742069742069732c2069747320636f6e74726f6c7320616e64206c696d6974732e222c227265717569726564223a7b7d2c226f7074696f6e616c223a7b7d7d7d7d7d"
+  },
+  {
+   "json": "{\"method\": \"link.result\", \"id\": \"inv-1\", \"ok\": true, \"payload\": {\"level\": 0.5, \"note\": \"\\u2028\\ud83d\\ude00\"}}",
+   "framed": "630000007b226d6574686f64223a226c696e6b2e726573756c74222c226964223a22696e762d31222c226f6b223a747275652c227061796c6f6164223a7b226c6576656c223a302e352c226e6f7465223a225c75323032385c75643833645c7564653030227d7d"
+  },
+  {
+   "json": "{\"type\": \"res\", \"id\": \"00000000-0000-4000-8000-000000000001\", \"ok\": true}",
+   "framed": "440000007b2274797065223a22726573222c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c226f6b223a747275657d"
+  },
+  {
+   "json": "{\"type\": \"req\", \"id\": \"inv-1\", \"method\": \"link.invoke\", \"command\": \"lamp.set\", \"params\": {\"level\": 0.5}, \"timeout_ms\": 30000}",
+   "framed": "710000007b2274797065223a22726571222c226964223a22696e762d31222c226d6574686f64223a226c696e6b2e696e766f6b65222c22636f6d6d616e64223a226c616d702e736574222c22706172616d73223a7b226c6576656c223a302e357d2c2274696d656f75745f6d73223a33303030307d"
+  }
+ ],
+ "sent": [
+  {
+   "op": "request",
+   "service": "gadget",
+   "stream": 1,
+   "verb": "POST",
+   "path": "/api/gadget/control",
+   "headers": [],
+   "end": false,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 1,
+   "messages": [
+    {
+     "hex": "2dc0e16d2f50fea7a12c7abb76f16c633f156fc8d4b325c502dc8e90d448e24492da180f497f60722092a064f1e90e307951199b091ca08220"
+    }
+   ]
+  },
+  {
+   "op": "body_chunk",
+   "service": "gadget",
+   "stream": 1,
+   "end": false,
+   "body": {
+    "hex": "1e0200007b2274797065223a22726571222c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c226d6574686f64223a226c696e6b2e7265676973746572222c22706172616d73223a7b226e6f64655f6964223a226761646765742d616263646566222c22646973706c61795f6e616d65223a224361665c7530306539206c616d70222c22706c6174666f726d223a226c696e7578222c2276657273696f6e223a22312e322e33222c226465766963655f66616d696c79223a22676164676574222c226d6f64656c5f6964223a226c616d702d31222c226d65746164617461223a7b226d6f64656c5f6e616d65223a224c616d70227d2c2269735f77616b6575705f737570706f72746564223a66616c73652c22636f6d6d616e64735f7632223a7b226c616d702e736574223a7b226465736372697074696f6e223a2253657420746865206c616d70222c22706172616d73223a7b226c6576656c223a7b2274797065223a226e756d626572222c227265717569726564223a747275657d7d7d2c226465766963652e6775696465223a7b226465736372697074696f6e223a225468697320646576696365277320757361676520677569646520284d61726b646f776e293a20776861742069742069732c2069747320636f6e74726f6c7320616e64206c696d6974732e222c227265717569726564223a7b7d2c226f7074696f6e616c223a7b7d7d7d7d7d"
+   },
+   "chunk_id": -1,
+   "messages": [
+    {
+     "hex": "d825b9801a4cc58155d962ed5bf55d2b4d58f06f752eabc7e2b9097815cc682b73d5848847a6ba23860aa76e0820203e8190f3cca51ebf290c3e397f14a25915c76732898a3c40b7a3e1ec09181b9d91a6504071a0bd91fc423c1ec5e228cfd3bbf9a024dee3bf69fd8940f0cd0d26052f0ecae947b2c260ec6e9000c9729bc225d2a4fe7c110c502082aefc4ca2d02700dfd4e88f63695b47c4ca2645f72d12dfdc9cd34ea7729f71d934a3d1ad70c209635dfce54852a343b585c34512fdb3cdce571902da5168bb1c36538f369707b23969ec9573e34d67b7d75f16a488158bd86f38751ab02857cca333feec6e3ffa4acb9eafc8858de252c38a85702c6fdbcbd321fe7c363499f083d25b203a3ff608575471be10c1194220083019c4deb2565132b476fbae3e9eaf417cfebb3aea052e1576ad3b81612a76413b70c25d2016dcaef9496263aa921e7ce33c0708325eb47d7b01f85d4c961cac16c0cdd041ab51160db3aef6a98b0b983d631fa2a588af9c3eda0a634ceb90783d989728cae01694f476969893fa3cc4efd1098014b42a40fd39ede22aa792cc878fce9f76ff09c863c78ad7051b0b7487736ce60b083a28b426b6354a743ef9e25c2953bf37b8108aeaf48acb251dbf569d3f8b101841e5a7fe003ffb0a084b45d829d9ae6e50edfbd2649da03ab363b03b70842f273ffe42367be0ed990b6d287e2330d5c33417a0199ef439b09e65ee19a16c456ec338ab1db08fdeb72bf586492518b121509abd74192f02c0f403c9a2a5c10920cac19e93809f9d05758e7d1f2e9da824a773d75460fa1ca66fb1f17864"
+    }
+   ]
+  },
+  {
+   "op": "body_chunk",
+   "service": "gadget",
+   "stream": 1,
+   "end": false,
+   "body": {
+    "hex": "630000007b226d6574686f64223a226c696e6b2e726573756c74222c226964223a22696e762d31222c226f6b223a747275652c227061796c6f6164223a7b226c6576656c223a302e352c226e6f7465223a225c75323032385c75643833645c7564653030227d7d"
+   },
+   "chunk_id": 0,
+   "messages": [
+    {
+     "hex": "9126569e23b01b89bb93f1ca9bc6c13f65f3278b09df5bb368cad0e895467468f5b6841ae01d3363406dc458c1a76ff11fd1446aa827f25cc9f0c19faba306ebd329092a82efd665c0a1bfff89ffcfe7fd5d52c5c53dc25268902e8ce8f60275bcd10b8a2a5b85b441398c95840df70fe9437682f1cc010ec1d07b299d34b736aeb740fca2"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "daemon",
+   "stream": 2,
+   "verb": "GET",
+   "path": "/fs/raw/gadget-data/caf%C3%A9.bin",
+   "headers": [
+    [
+     "Range",
+     "bytes=524288-1048575"
+    ],
+    [
+     "X-Empty",
+     ""
+    ]
+   ],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 9223372036854775807,
+   "messages": [
+    {
+     "hex": "7c1dd7779c91e2bf5434fbd8481735c38961f8692d277c5d5752123b58e083c48800355bb830152419a4b0fbe1730227745ab87648297e88a098315ee1ea261176c476812b45d5a56721ea68b051887a38a1966fff17b4ba9fcfae69e10b32d113de15b6649ad0eab9a52faa7ef9aa5a08fda8e1244ab46b"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "daemon",
+   "stream": 3,
+   "verb": "POST",
+   "path": "/chat/stream",
+   "headers": [
+    [
+     "Content-Type",
+     "application/json"
+    ]
+   ],
+   "end": true,
+   "body": {
+    "size": 130979,
+    "sha256": "c3615092c0b083bdc99ba73fa49df05b03ede08abff46917c88d20e36f268b39"
+   },
+   "chunk_id": -9223372036854775808,
+   "messages": [
+    {
+     "size": 65522,
+     "sha256": "1fd4f3b1d8cd8abd3068deb96664997380de3a7c919c8116d0eae3d8b6aac2df"
+    },
+    {
+     "size": 65524,
+     "sha256": "feb4a552ddb03c1485d6435ec91fc6fcd7bcae386aabcbf8683953d4b9e6a627"
+    },
+    {
+     "hex": "b82b0d6cfcf0cd2b76b4a280dca5c561483baca8a9d72012b3ed8feef03e3372198b57b4211e75c230b7bbbf5b3d860d7246f1ce4422d1457d5e135ad1f17cc1a20a79dba2e0bd89fdb74086550db4e104fbc9c1611aa3e801e7c206d02e60657cb4c69b784c1bfc"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 3,
+   "code": 1,
+   "reason": "consumer closed \u20ac",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "CANCELLED",
+   "chunk_id": 300,
+   "messages": [
+    {
+     "hex": "9b0015581eca90f15a183f2d0106a6ee239a3cfa596c8eef0568ffdb7eb477e34cfbafb704d55cf9a2a439673842597b9792c2de"
+    }
+   ]
+  },
+  {
+   "op": "body_chunk",
+   "service": "gadget",
+   "stream": 1,
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 7,
+   "messages": [
+    {
+     "hex": "64b0dd3872d785a466071f9dff0031d2d0e5d949960636068d4fe8e1804da9a9"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "daemon",
+   "stream": 4,
+   "verb": "GET",
+   "path": "/",
+   "headers": [],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 8,
+   "messages": [
+    {
+     "hex": "ccbb46fd5f8ddb4e367677a4bd64c1780dc52bf55cd446e59c3863c7a7d8f2e24ce1e3f6e9f9"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "sentinel",
+   "stream": 5,
+   "verb": "GET",
+   "path": "/",
+   "headers": [],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 9,
+   "messages": [
+    {
+     "hex": "6fc47c885de41523eda360623116c44292d06ceaaf0b29341a522d21722bd805143d1e2a994fee58"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "vault",
+   "stream": 6,
+   "verb": "GET",
+   "path": "/",
+   "headers": [],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 10,
+   "messages": [
+    {
+     "hex": "1b058bcf76008694245d4d03a8702c322cfdd604eaa2dac97b8c11de61367c628cd9677f18e0fb51"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "authd",
+   "stream": 7,
+   "verb": "GET",
+   "path": "/",
+   "headers": [],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 11,
+   "messages": [
+    {
+     "hex": "eb2e2cfd660f2c2cae08b4f4987df1a44dbaf43035aff959c21132c43a28206b69c8efbfb433e6f0"
+    }
+   ]
+  },
+  {
+   "op": "request",
+   "service": "gadget",
+   "stream": 8,
+   "verb": "GET",
+   "path": "/",
+   "headers": [],
+   "end": true,
+   "body": {
+    "hex": ""
+   },
+   "chunk_id": 12,
+   "messages": [
+    {
+     "hex": "5ee2ed20fbf572ae481c0692645fc9efd718e56b6d4bdab08f521d0b4c7c8cffff78fcdbd3e7a964"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 0,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "UNSPECIFIED",
+   "chunk_id": 13,
+   "messages": [
+    {
+     "hex": "b28c43385af81b5f38a2938dd4f505f182a304d83384c96b835f04b3"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 1,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "CANCELLED",
+   "chunk_id": 14,
+   "messages": [
+    {
+     "hex": "cbba82d81225b4b8a2a550fd8c2f9aa0a19e3e7cbf13d3ed491a0cd32777"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 2,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "TIMEOUT",
+   "chunk_id": 15,
+   "messages": [
+    {
+     "hex": "ea8f9d488161eeb0612eeeb8400b1c15ce14670928174d6f04ea53062c27"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 3,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "PROTOCOL_ERROR",
+   "chunk_id": 16,
+   "messages": [
+    {
+     "hex": "43ed2674e7028efac27f3213e84f9e91780a568332384254140ffd3308ef"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 4,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "REFUSED_STREAM",
+   "chunk_id": 17,
+   "messages": [
+    {
+     "hex": "3c17be82532ff35e4bd888e4d096decbb27d8d3a1136bac207db208d9c62"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 5,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "INTERNAL_ERROR",
+   "chunk_id": 18,
+   "messages": [
+    {
+     "hex": "1ad8ff328e8281b31e764f82b0e58ad9ecf9bb5122dd82a5d56eb55e873f"
+    }
+   ]
+  },
+  {
+   "op": "reset",
+   "service": "daemon",
+   "stream": 4,
+   "code": 6,
+   "reason": "",
+   "body": {
+    "hex": ""
+   },
+   "code_name": "SERVICE_UNAVAILABLE",
+   "chunk_id": 19,
+   "messages": [
+    {
+     "hex": "f3c83a22912df735fd5dd675f04e6a2c38cb7bedd2593a526696a0f988e3"
+    }
+   ]
+  }
+ ],
+ "received": [
+  {
+   "chunk_id": -3,
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 200,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   },
+   "messages": [
+    {
+     "hex": "2727f0a7dfbb016b9e604f579edf3919b393c32066e8d094345557466a93509a38858efb472026b3"
+    }
+   ]
+  },
+  {
+   "chunk_id": -2,
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1,
+    "body": {
+     "hex": "440000007b2274797065223a22726573222c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c226f6b223a747275657d710000007b2274797065223a22726571222c226964223a22696e762d31222c226d6574686f64223a226c696e6b2e696e766f6b65222c22636f6d6d616e64223a226c616d702e736574222c22706172616d73223a7b226c6576656c223a302e357d2c2274696d656f75745f6d73223a33303030307d"
+    },
+    "end": false
+   },
+   "messages": [
+    {
+     "hex": "2d579eb3c1625ec0d5f2da9111f9079f80cfd5afd0a1733677149fe17f24a5d27ba0b0e755d5c0cdb1de71c108a32c323a5ec2ad44bcf1d97dc81632bdc0f6be500449d0d194223362d9522405e30cd7333d0e460b787b134ce74455d01833613de3fd4f04a63e5b2d8f4abf69b4737cfe104c2478d3de711af22674011911dae7c0e301c3c7da19bbad9063a753b9c80cbc6026e65b3d40f83dbf02616976e05023bd4a4850a7f182d9338fa2751699d5b3c7b680544cb5c3d6b860ae19e7735bee11245a483ccc4e8d857dae13280855e1bee13e7d2705c01f9eabcc597616420e798ba4cb660b"
+    }
+   ]
+  },
+  {
+   "chunk_id": -1,
+   "frame": {
+    "kind": "response",
+    "stream": 2,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "size": 130979,
+     "sha256": "c3615092c0b083bdc99ba73fa49df05b03ede08abff46917c88d20e36f268b39"
+    },
+    "end": true
+   },
+   "messages": [
+    {
+     "size": 65522,
+     "sha256": "7840f7a337089284aea5288bf6c9698a1b765ceaede6cbbc1e076e8f8ad14287"
+    },
+    {
+     "size": 65524,
+     "sha256": "ca859c9dafaa7c04ecfc582da274f53b2d77131f3ab958e64da1e70d08476432"
+    },
+    {
+     "hex": "f2808631ed4f78c86469f14712d137b6fd268744bbbe49d71add48e1a084bbdd4e90125521b744231849aa594328895447f49bcd0e3540280a89f545b0fcd7bdcac9a01e23a325d6fbd32f92837409fcd2f1ebb636fb24dd9d54fa0ca5656458ffcf0260296be9691cdf31819a"
+    }
+   ]
+  },
+  {
+   "chunk_id": 0,
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 6,
+    "code_name": "SERVICE_UNAVAILABLE",
+    "reason": "asleep \u20ac"
+   },
+   "messages": [
+    {
+     "hex": "ea05cf146a804dee73cb9fab04b1d83302be94938fcc47ae08f8cfdc8923c36fd18c073281b704bd"
+    }
+   ]
+  },
+  {
+   "chunk_id": 1,
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   },
+   "messages": [
+    {
+     "hex": "b2a43a7f3ee2de028305e5eb29948195ffb0632ca1c8b524c1cc13c99ac255ef87ff40dcf79b507bdbdc5ffa6e90e980"
+    }
+   ]
+  },
+  {
+   "chunk_id": 2,
+   "frame": {
+    "kind": "reset",
+    "stream": 4,
+    "code": 0,
+    "code_name": "UNSPECIFIED",
+    "reason": ""
+   },
+   "messages": [
+    {
+     "hex": "fdcc7729d2b0a22a474f7e1cf95126eba0ad860d8644d6b8e719f1dd"
+    }
+   ]
+  },
+  {
+   "chunk_id": 3,
+   "frame": null,
+   "messages": [
+    {
+     "hex": "23e93ea9592585cea382383556f994c2679175d7df785885229e"
+    }
+   ]
+  },
+  {
+   "chunk_id": 4,
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1,
+    "body": {
+     "hex": ""
+    },
+    "end": true
+   },
+   "messages": [
+    {
+     "hex": "671388f04b32d01faa492a2197ca570f0e3f9a1203b10262c48256a18f46"
+    }
+   ]
+  }
+ ],
+ "envelopes": [
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a8e0108011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200108011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a5808011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a5708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200108032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a5f08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200108fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a580880808080802022080a0464617461100108011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a220880808080802022080a046461746110010880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a210880808080802022080a0464617461100108032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a290880808080802022080a0464617461100108fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a5708032a0c08021208736c6f7720e282ac08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a2108032a0c08021208736c6f7720e282ac0880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a2008032a0c08021208736c6f7720e282ac08032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a2808032a0c08021208736c6f7720e282ac08fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a5f08fbffffffffffffffff011a0b08ffffffffffffffffff0108011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a2908fbffffffffffffffff011a0b08ffffffffffffffffff010880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a2808fbffffffffffffffff011a0b08ffffffffffffffffff0108032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a3008fbffffffffffffffff011a0b08ffffffffffffffffff0108fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "",
+   "refused": true
+  },
+  {
+   "data": "0a00",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010a00",
+   "refused": true
+  },
+  {
+   "data": "0a0412000801",
+   "refused": true
+  },
+  {
+   "data": "0a4908011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920018001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920018001",
+   "refused": true
+  },
+  {
+   "data": "0a5208011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010880808080808080808001",
+   "frame": {
+    "kind": "response",
+    "stream": -9223372036854775808,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010880808080808080808001",
+   "refused": true
+  },
+  {
+   "data": "0a5208011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010880808080808080808002",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010880808080808080808002",
+   "refused": true
+  },
+  {
+   "data": "0a5308011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200108ffffffffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200108ffffffffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a4908011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010800",
+   "frame": {
+    "kind": "response",
+    "stream": 0,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010800",
+   "refused": true
+  },
+  {
+   "data": "0a4808011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200100",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200100",
+   "refused": true
+  },
+  {
+   "data": "0a4808011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010b",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010b",
+   "refused": true
+  },
+  {
+   "data": "0a4808011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010f",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010f",
+   "refused": true
+  },
+  {
+   "data": "0a5008011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001090000000000000000",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001090000000000000000",
+   "refused": true
+  },
+  {
+   "data": "0a4f08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010900000000000000",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010900000000000000",
+   "refused": true
+  },
+  {
+   "data": "0a4c08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010d00000000",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010d00000000",
+   "refused": true
+  },
+  {
+   "data": "0a4b08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010d000000",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920010d000000",
+   "refused": true
+  },
+  {
+   "data": "0a4b08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001c0a30901",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001c0a30901",
+   "refused": true
+  },
+  {
+   "data": "0a4d08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001f8ffffff0f01",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001f8ffffff0f01",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4d08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001808080801001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001808080801001",
+   "refused": true
+  },
+  {
+   "data": "0a5208011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200112ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200112ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4f08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920011a0408ffffffff0f",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920011a0408ffffffff0f",
+   "refused": true
+  },
+  {
+   "data": "0a4b08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920011a0208ff",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920011a0208ff",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4b08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a020807",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a020807",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4c08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a03120180",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a03120180",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4d08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a041202c080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a041202c080",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4e08011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a051203eda080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920012a051203eda080",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4908011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920013a00",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920013a00",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4908011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920013801",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920013801",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a5208011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200112f5ffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f6479200112f5ffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022085004646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080ff2022080a04006174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1133602930688,
+    "body": {
+     "hex": "00617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802000080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a00646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e746500742d52616e6765121a6279746573203532343238382d3687353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a62797465732035323432383880363535327f362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffff5affffff7f1a0b08ffff",
+   "refused": true
+  },
+  {
+   "data": "ff1808fbffffffffffffffff011a0b08ffffffffffffe7ffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022088004646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08027f087f6c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a0464617f611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617f61"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279cf6573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a0008032a0c08021208806c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a11088080d380802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099512987648,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008032a0c08021280736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffff80ffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff4b1a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b5cffffffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573803532343238382d36353532367f2f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e28280",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u2080"
+   }
+  },
+  {
+   "data": "0a1008032a0c08027f08736c6f7720e27fac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffff80011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -9151314442816847877,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a117f80808080802022080a04646174611000",
+   "refused": true
+  },
+  {
+   "data": "0a1008032aff08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a11088080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e8065121a6279746573203532343238382d3635353236362f36353532363712090a075880456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffff00ffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d363535323636ff363535327f3712090a07582d456d7074791a04626f6479",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e2ffac",
+   "refused": true
+  },
+  {
+   "data": "0a100803800c08021208736c6f8020e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712800a07582d456d7074791a04626f6479207f",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff801a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "801008032a0c08021208736c6f77207f82ac",
+   "refused": true
+  },
+  {
+   "data": "0a7f0880808080802022080a04640c74611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a110880808080802000080a04646100611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffff7fffff011a0b08ffffffffffffffff3c01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208737f6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "s\u007fow \u20ac"
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07ff2d456d7074791a04626f64",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611080",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffeeffff011a0b08ffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a1808fb7fffffffffffffff011a0b08ffffffffffff80ffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008",
+   "refused": true
+  },
+  {
+   "data": "2b118080808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffff3fffffffff011a0b08ffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e",
+   "refused": true
+  },
+  {
+   "data": "0a1880fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a7f08fb7fffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080ff2022080a046461747f1001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1133602930688,
+    "body": {
+     "hex": "6461747f"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a11",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36003532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/6\u00005267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "ff1808fbc4ffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffff7fff801a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0cff021208736c6f7720e27fac",
+   "refused": true
+  },
+  {
+   "data": "0a3108fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646180611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64618061"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e67",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a7f646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a000880807f80802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a43087f01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d806d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6753121a6279",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52617f6765121a62797465732035327f3238382d3635353236362f36353532363712090a07582d",
+   "refused": true
+  },
+  {
+   "data": "0a000880808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f77ece282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174ff1001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "646174ff"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b800d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308",
+   "refused": true
+  },
+  {
+   "data": "0a7f08032a0008021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a11087f808080802022080a046461746110",
+   "refused": true
+  },
+  {
+   "data": "ff110880808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021243736cff7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1108808080808020",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffff80ffffffff011a",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802000080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a627974657320353234",
+   "refused": true
+  },
+  {
+   "data": "00110880808080802022080a0464",
+   "refused": true
+  },
+  {
+   "data": "0a100803ff0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e3e656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Con>ent-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffffff00011a0b0800ffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0008021208736c6f7720e27fac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04647f74611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "647f7461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a8008fbffffffffffffffff011a0bffffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4380ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353280362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffff7fffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c087f1208736c6f7720e2",
+   "refused": true
+  },
+  {
+   "data": "0a8008fbffff",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff00",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff001a0b0805ffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffa2ffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -195035137,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff80",
+   "refused": true
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "0a7f08011a4308ce01002b0a",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c082f1208736c6f7720e280ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff801a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a180800ffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a10ff032a0c08021208736c6f5520e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffff80ffffff011a0b08ffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a100803d70c08021208",
+   "refused": true
+  },
+  {
+   "data": "0aa9087f808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04640074611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64007461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a115080808033802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d0035353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-\u000055266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "80110880808080802022080a",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022800a04646174",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c0802120873806f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1008ff2a0c08021208736c6f77207f82ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff01000b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a10087f2a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 127,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a1800fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07ff2d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090007582d45",
+   "refused": true
+  },
+  {
+   "data": "0a47ff011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36350032363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532803712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fb7fffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "7f1108",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffff00ffffffffff011a0b08ffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "0a1108807f807f802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 16256,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008912a0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a100803000c08021208736c6f7720e28280",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279006573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "by\u0000es 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532360012090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/65526\u0000"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a110880808080ff20220880046461746110",
+   "refused": true
+  },
+  {
+   "data": "0a1008e62a0c08021208736c6f7720e2ffac",
+   "refused": true
+  },
+  {
+   "data": "0a8008fbffffffffffffffff011a0b08ffff00ffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a110880808080802022080a046461b36110ff",
+   "refused": true
+  },
+  {
+   "data": "0a18081effffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110800808080807f22080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a8008021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "fd1808fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01",
+   "refused": true
+  },
+  {
+   "data": "0a18087fffffffff7fffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c807720e27fac",
+   "refused": true
+  },
+  {
+   "data": "0a110880ea80ff802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099777979648,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6700121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791aff626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbff",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a1808fbffffffff00ffffff011a0b08ffffff7fffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a10087f2a0c08021208",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022000a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238a82d36357f3236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a187ffbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a0758d0456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f647920d7",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742dc2616e6765121a6279746573203532343238382d3635353236362f36353532363712090a0758b9456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362fff353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765db1a6279746573203532343238382d3635353236362f36353532363712090a07ff2d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbff",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f777fe282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow\u007f\u20ac"
+   }
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f77208082ac",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d806f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110080808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008802a0c0802ff08736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635693236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-65i266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffaaffff01ff0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "631808fbffffffffffffffff011a0b08ffffffff7fffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a047f61747f1001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "7f61747f"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a0462fd64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "62fd6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a180880ffffffffffffffff011a0b08ff00ffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffff8cffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -241172485,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238ff2d3635353236367236353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a8008011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363700090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04648074611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64807461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffff2601",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635673236362f36353532363712090a07582d456d7074791a04626664792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-65g266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "62666479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "804708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36558032363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e67ff121a6288746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffff80ffffff00ff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008037f0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a046461746110",
+   "refused": true
+  },
+  {
+   "data": "0abc08fb80ffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff001a0b08ffffff7fffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffff80ffff011a0b08ff",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a627974657320353234323838703035353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288p055266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a11",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffff8080ffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -562915593682949,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343294382d3635353236362f36",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208d9006f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a10087f2a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 127,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a1008032a0c08e71208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e2ff",
+   "refused": true
+  },
+  {
+   "data": "0a180880ffffffffffffffff011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -128,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d806f6e74656e742d52616e6765121a6279746573203532343238a52d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a7fffce01122b",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08801208736c6f7780e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080004648074611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08028008736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7780e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080807f22080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 4363686772736,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a110880008080802022800a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a8008fbffffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174610d80",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a5308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d363535ff36362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b0880ffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -128,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a7f79746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "\u007fytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffff1001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce00122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d363535ff36362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a800802127f736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffff80ffffffff011a0b08ffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "7f110880808080802022080a0464617f611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022000a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080aff646174611003",
+   "refused": true
+  },
+  {
+   "data": "001008032a0c080212ff736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1108808080809a2022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1106490949632,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1108007f8080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a117f80808080802022080a",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ff9affffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -5,
+    "status": -12929,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a110880808000802022080a0464617f611001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203500343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 5\u00004288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a10087f2a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 127,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712098007582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e802d52616e6765121a6279746573203532343238382d3635353236362f363535",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d70747f1a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empt\u007f",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008032a0c087f1208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b80ffffffff80ffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a11008080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4708ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712098007582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04628064792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "62806479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a110880808080802022080a046461ff611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "6461ff61"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a8008ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64002001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7700ff82ac",
+   "refused": true
+  },
+  {
+   "data": "8011088080807f802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a62797465732035327f3238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 52\u007f288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7720e28296",
+   "frame": {
+    "kind": "reset",
+    "stream": 3,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u2096"
+   }
+  },
+  {
+   "data": "0a100803",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbff7fffffffffffff011a",
+   "refused": true
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "0a100803000c080212ff736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "ff4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238802d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279386573203532343238382d3635353236362f36353532363700090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a11080f008080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ff7fffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c080080",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4300ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a0758dd456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffff7fffffffff011a0b08ffffffffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffff80ffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802080080a046461",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c0802127f736c",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08027f08736c007720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fb",
+   "refused": true
+  },
+  {
+   "data": "0a1108808080807f2022080a04f36174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a627f746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "b\u007ftes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a110880807f8080207f080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b000d436f6e74656e742d52616e6765121a627974657320353234327f",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04648000611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64800061"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e748052616e6765121a6279746573203532343238382d3635",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c0802120873ff6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a627974657320353234323838ff3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080aff646100611001",
+   "refused": true
+  },
+  {
+   "data": "0a7f08032a0c08021208736c6f77208082ac",
+   "refused": true
+  },
+  {
+   "data": "0a1008372a0c08021208736c6f7720e282ac",
+   "frame": {
+    "kind": "reset",
+    "stream": 55,
+    "code": 2,
+    "code_name": "TIMEOUT",
+    "reason": "slow \u20ac"
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236368036353532368012090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1008ff2a0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1108807f8080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a62797465732035",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a62ff746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fb00ffffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e747f6e742d52616e6765121a6279746573203532343238382d3635353236362f3635",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532368012090a077f2d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "ff1008802a0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffff7fffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce013f2b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04806174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "80617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbffff00ffffffffff011a0b08ffffffffffff",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208ff6c807720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c0802120873",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611020",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532363712090a07582d456d7074791a0462f264792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "62f26479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a18",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573207f32343238382d3635353236362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes \u007f24288-655266/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008002a0c00021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0bffffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f363535323637ff090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080807f22000a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a80",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736c6f7748e226ac",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08801208736c6f7788e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a11088080807f802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f36353532367f12090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-655266/65526\u007f"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1008032a0c0802120880",
+   "refused": true
+  },
+  {
+   "data": "0a18fffbffffffffffffffff011a0bffffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffff80011a0b08ffffffffffffffffff01",
+   "frame": {
+    "kind": "response",
+    "stream": -9151314442816847877,
+    "status": -1,
+    "headers": [],
+    "body": {
+     "hex": ""
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a110880808080800022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 0,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736cd87780e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04646174611000",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": false
+   }
+  },
+  {
+   "data": "0a110880808080802022080a04646174611001",
+   "frame": {
+    "kind": "body_chunk",
+    "stream": 1099511627776,
+    "body": {
+     "hex": "64617461"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a107f03ff0c08021208736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080aff64617461ff01",
+   "refused": true
+  },
+  {
+   "data": "0a1108808080ff802022080a046461",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbff7fffffffffffff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a000802ff08736c6f7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a11088080",
+   "refused": true
+  },
+  {
+   "data": "80110880808080802063080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffff7fff4effff01",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353200362f36353532363712090a07582d456d7074791a04626f64792001",
+   "frame": {
+    "kind": "response",
+    "stream": 1,
+    "status": 206,
+    "headers": [
+     [
+      "Content-Range",
+      "bytes 524288-6552\u00006/655267"
+     ],
+     [
+      "X-Empty",
+      ""
+     ]
+    ],
+    "body": {
+     "hex": "626f6479"
+    },
+    "end": true
+   }
+  },
+  {
+   "data": "0a1808fbff",
+   "refused": true
+  },
+  {
+   "data": "0a4708011a4308ce01122b0a0d436f6e74656e742d52616e6765121a6279746573203532343238382d3635353236362f3635353236377f090a07582d456d7074791a04626f64792001",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a04",
+   "refused": true
+  },
+  {
+   "data": "001808fbffffffffffffffff011a0b00ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1008032a0c08021208736cff7720e282ac",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffff00ff011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffffff011a0b08ffffffffffffffffff7f",
+   "refused": true
+  },
+  {
+   "data": "0a11ff80808080802022080a04646174611001",
+   "refused": true
+  },
+  {
+   "data": "0a1808fbffffffffffffff7f011a0b08ffffffffffffffffff01",
+   "refused": true
+  },
+  {
+   "data": "0a110880808080802022080a00646174611001",
+   "refused": true
+  }
+ ]
+}
