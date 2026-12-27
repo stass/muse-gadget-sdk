@@ -2,7 +2,8 @@
 
 Work in progress: a port of the [Linux client](../../linux) that will let an
 Android device be a Muse gadget. It cannot pair or connect yet.
-So far it has JSON as Python writes it, base64url and HKDF.
+So far it has the framing of Bluetooth packets and the encrypted pairing
+session.
 
 `gadget-core` holds the protocol and has no Android types, so its tests run on
 a plain JVM (JDK 17 to 23):
@@ -17,6 +18,8 @@ them from its Python code. It checks the files; `--write` rewrites them:
 ```
 PYTHONPATH=../../linux/src python3 tools/vectors.py
 ```
+
+It needs the Python package `cryptography`.
 
 ## Dependency checksums
 

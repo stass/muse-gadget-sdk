@@ -1,0 +1,15 @@
+{
+ "device_info": "{\"device_id\":\"hatch-link:02:00:00:00:00:01\",\"mac\":\"02:00:00:00:00:01\",\"model\":\"hatch_link\",\"pairing_protocol\":5,\"pairing_auth\":\"none\",\"pairing_auth_epoch\":0,\"pairing_policy\":\"confirm_app\"}",
+ "pairing_ready": "{\"type\":\"pairing_ready\",\"version\":5,\"device_id\":\"hatch-link:02:00:00:00:00:01\",\"node_id\":\"homelink-000001\",\"mac\":\"02:00:00:00:00:01\",\"model\":\"hatch_link\",\"firmware_version\":\"1.0.0\",\"pairing_auth\":\"none\",\"pairing_auth_epoch\":0,\"pairing_policy\":\"confirm_app\",\"device_pub\":\"BHzyexiNA09-ilI4AwS1GsPAiWnid_IbNaYLSPxHZpl4B3dVENuO0EApPZrGn3Qw27p9reY86YIpngS3nSJ4c9E\",\"device_nonce\":\"EBESExQVFhcYGRobHB0eHw\",\"transcript_hash\":\"18Rs196tzddPGuj18pZ8rWObWYpwoDUIwocjnUASj_0\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\"}",
+ "from_device": {
+  "0": "{\"type\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"0\",\"ciphertext\":\"WNt4_2zd8ms91CQ8WbeYhouHUze1LiQYK9bfsUdGUSVuy_QNsiNAq42x6AnrgFVVrb028U-d5mjfAAXo2MDt8w\",\"tag\":\"WzlUl_xwq6xfzWZPJ9ZVRg\"}",
+  "1": "{\"type\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"1\",\"ciphertext\":\"Ikl20M8gmg\",\"tag\":\"umMktAnORIb3_8lomQiysA\"}",
+  "255": "{\"type\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"255\",\"ciphertext\":\"L7CF3MB4w9Ef\",\"tag\":\"QovdHPFvZBEcM2VczOwL5A\"}",
+  "256": "{\"type\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"256\",\"ciphertext\":\"zYqVWtY_cQa1\",\"tag\":\"H8P5M09Vk1n1q2gKubQ91g\"}"
+ },
+ "to_device": {
+  "1": "{\"action\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"1\",\"ciphertext\":\"Ri5uNqxDSA\",\"tag\":\"BNkqwv8e5EwGJBNIBwqdZQ\"}",
+  "255": "{\"action\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"255\",\"ciphertext\":\"cex-uClZN9d-\",\"tag\":\"soWMjnBzN9MG5ziEiP8UGg\"}",
+  "256": "{\"action\":\"pairing_encrypted\",\"session_id\":\"z0eNLGw5mczvD4a1F2ubSQ\",\"counter\":\"256\",\"ciphertext\":\"ay3M_1ozVyI9\",\"tag\":\"G_zwyFwsjZq1W4USEAaq6Q\"}"
+ }
+}

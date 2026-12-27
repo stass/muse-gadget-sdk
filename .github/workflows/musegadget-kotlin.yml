@@ -47,10 +47,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      # The oldest version the Linux client supports, as in linux.yml. The vectors use it.
+      # The oldest versions the Linux client supports, as in linux.yml. The vectors use them.
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.9"
+      - run: python3 -m pip install cryptography==3.3.2
       - name: The vectors are what the Python code gives
         run: PYTHONPATH=../../linux/src python3 tools/vectors.py
       - run: JAVA_HOME="$JAVA_HOME_17_X64" ./gradlew --no-daemon :gadget-core:test
